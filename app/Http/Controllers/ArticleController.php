@@ -19,12 +19,12 @@ class ArticleController extends Controller
     }
 
     public function store(Request $request)
-    {
-        $article = new Article();
-        $article->title = $request->title;
-        $article->description = $request->description;
-        $article->save();
+{
+    Article::create([
+        'title' => $request->title,
+        'description' => $request->description,
+    ]);
 
-        return redirect()->route('articles.index');
-    }
+    return redirect()->route('articles.index');
+}
 }
